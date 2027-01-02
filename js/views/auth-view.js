@@ -10,16 +10,20 @@
     const authView = $('#auth-view');
     if (!libraryView || !authView) return { showLibrary() {}, showAuth() {} };
 
+    function switchView(name) {
+      if (UAL.router) return UAL.router.navigate(name);
+      authView.classList.toggle('hidden', name !== 'auth');
+      libraryView.classList.toggle('hidden', name !== 'library');
+    }
+
     function showLibrary() {
-      authView.classList.add('hidden');
-      libraryView.classList.remove('hidden');
+      switchView('library');
       global.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function showAuth() {
-      libraryView.classList.add('hidden');
-      authView.classList.remove('hidden');
       switchAuthMode('login');
+      switchView('auth');
       global.scrollTo({ top: 0, behavior: 'smooth' });
     }
 

@@ -132,6 +132,40 @@ html, body {
   }
 }
 
+@keyframes ualWipeForward {
+  from {
+    opacity: 0.25;
+    transform: translate3d(34px, 0, 0);
+    clip-path: inset(0 0 0 16%);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes ualWipeBackward {
+  from {
+    opacity: 0.25;
+    transform: translate3d(-34px, 0, 0);
+    clip-path: inset(0 16% 0 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.app-shell > section.ual-wipe-forward {
+  animation: ualWipeForward 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.app-shell > section.ual-wipe-backward {
+  animation: ualWipeBackward 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @keyframes vvModalPop {
   from {
     opacity: 0;

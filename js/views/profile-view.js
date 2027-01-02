@@ -17,18 +17,20 @@
 
   function hideProfileView() {
     isOpen = false;
-    $('#profile-view')?.classList.add('hidden');
     setProfileNavActive(false);
   }
 
   function showProfile() {
-    $('#library-view')?.classList.add('hidden');
-    $('#auth-view')?.classList.add('hidden');
-    const view = $('#profile-view');
-    if (!view) return;
-    view.classList.remove('hidden');
+    if (!$('#profile-view')) return;
     isOpen = true;
     setProfileNavActive(true);
+    if (UAL.router) {
+      UAL.router.navigate('profile');
+    } else {
+      $('#library-view')?.classList.add('hidden');
+      $('#auth-view')?.classList.add('hidden');
+      $('#profile-view').classList.remove('hidden');
+    }
     global.scrollTo({ top: 0, behavior: 'smooth' });
     render();
   }
@@ -299,6 +301,13 @@
         return authShowLibrary.apply(this, arguments);
       };
     }
+
+    document.addEventListener('ual:view-change', (event) => {
+      const view = event.detail;
+      isOpen = view === 'profile';
+      setProfileNavActive(isOpen);
+      if (isOpen) render();
+    });
 
     auth?.onAuthStateChanged?.(() => {
       if (isOpen) render();

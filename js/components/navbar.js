@@ -121,19 +121,37 @@
       });
     }
 
+    const order = ['library', 'categories', 'how-it-works', 'saved'];
+    let activeId = 'library';
+
     navLinks.forEach((link) => {
-      link.addEventListener('click', () => {
+      link.addEventListener('click', (event) => {
         const id = (link.getAttribute('href') || '').replace('#', '');
         if (!id) return;
-        manualUntil = Date.now() + 900; // не перебиваємо під час плавного скролу
+        event.preventDefault();
+        manualUntil = Date.now() + 600; // не перебиваємо під час вайпу
+        const direction = order.indexOf(id) >= order.indexOf(activeId) ? 'forward' : 'backward';
+        activeId = id;
         setActive(id);
+        if (global.history?.replaceState) global.history.replaceState(null, '', `#${id}`);
+        if (global.UAL?.router) {
+          global.UAL.router.wipeToSection(id, { direction });
+        } else {
+          document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+        }
       });
+    });
+
+    global.addEventListener('ual:section-change', (event) => {
+      activeId = event.detail || activeId;
     });
 
     function syncActiveByScroll() {
       if (Date.now() < manualUntil) return;
       const authView = $('#auth-view');
-      if (authView && !authView.classList.contains('hidden')) return;
+      const profileView = $('#profile-view');
+      if ((authView && !authView.classList.contains('hidden')) ||
+          (profileView && !profileView.classList.contains('hidden'))) return;
 
       const line = global.innerHeight * 0.35;
       let best = null;
@@ -150,7 +168,11 @@
         }
       });
 
-      if (best) setActive(best.id);
+      if (best && best.id !== activeId) {
+        activeId = best.id;
+        setActive(best.id);
+        document.dispatchEvent(new CustomEvent('ual:section-change', { detail: best.id }));
+      }
     }
 
     let ticking = false;
