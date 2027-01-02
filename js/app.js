@@ -21,6 +21,7 @@
         return false;
       }
     });
+    UAL.modal.initInfoModals();
 
     UAL.publishViewInit({ auth, db, storage });
     UAL.libraryViewInit({ db });

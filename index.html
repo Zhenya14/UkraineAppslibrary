@@ -301,6 +301,65 @@
     </section>
 
 
+    <!-- HOW IT WORKS -->
+
+    <section class="info-section" id="how-it-works">
+      <div class="section-header">
+        <div>
+          <span class="section-label">ЯК ЦЕ ПРАЦЮЄ</span>
+          <h2>Три прості кроки</h2>
+        </div>
+      </div>
+
+      <div class="info-cards-grid">
+        <article class="info-card liquid-glass">
+          <div class="info-card-icon"><span class="material-symbols-rounded">person_add</span></div>
+          <h3>1. Увійдіть</h3>
+          <p>Створіть акаунт або увійдіть, щоб публікувати та керувати своїми матеріалами.</p>
+        </article>
+        <article class="info-card liquid-glass">
+          <div class="info-card-icon"><span class="material-symbols-rounded">upload_file</span></div>
+          <h3>2. Опублікуйте</h3>
+          <p>Додайте назву, опис, категорію та файл. Підтримуються PDF, DOC, PPT, XLS.</p>
+        </article>
+        <article class="info-card liquid-glass">
+          <div class="info-card-icon"><span class="material-symbols-rounded">menu_book</span></div>
+          <h3>3. Користуйтеся</h3>
+          <p>Знаходьте потрібні матеріали через пошук і категорії, відкривайте та завантажуйте.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+
+    <section class="info-section" id="faq">
+      <div class="section-header">
+        <div>
+          <span class="section-label">FAQ</span>
+          <h2>Поширені запитання</h2>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item liquid-glass">
+          <summary>Хто може публікувати матеріали?</summary>
+          <p>Публікувати можуть авторизовані користувачі з підтвердженою електронною поштою.</p>
+        </details>
+        <details class="faq-item liquid-glass">
+          <summary>Які файли підтримуються?</summary>
+          <p>PDF, DOC/DOCX, PPT/PPTX, XLS/XLSX. Максимальний розмір файлу — 50 МБ, обкладинки — 5 МБ.</p>
+        </details>
+        <details class="faq-item liquid-glass">
+          <summary>Чи можна видалити свій матеріал?</summary>
+          <p>Так. Видалити матеріал може його автор або адміністратор бібліотеки.</p>
+        </details>
+        <details class="faq-item liquid-glass">
+          <summary>Це безкоштовно?</summary>
+          <p>Так, UkraineApps Library створена для спільного доступу до навчальних матеріалів.</p>
+        </details>
+      </div>
+    </section>
+
     <!-- PUBLISH PROMO -->
 
     <section class="publish-promo liquid-glass">
@@ -459,10 +518,10 @@
     </div>
 
 
-    <div class="footer-links" style="display: none;">
-        <a href="#">Про Library</a>
-        <a href="#">Правила</a>
-        <a href="#">Допомога</a>
+    <div class="footer-links">
+        <button type="button" class="footer-link-btn" data-open-modal="aboutModal">Про Library</button>
+        <button type="button" class="footer-link-btn" data-open-modal="rulesModal">Правила</button>
+        <button type="button" class="footer-link-btn" data-open-modal="helpModal">Допомога</button>
     </div>
 
 <span class="version">
@@ -509,180 +568,149 @@
 
 <!-- PUBLISH MODAL -->
 
-<div class="modal" id="publishModal">
+<div class="modal vv-modal-backdrop" id="publishModal">
 
-    <div class="modal-overlay"></div>
+    <div class="modal-overlay" data-close-modal="publishModal"></div>
 
-    <div class="modal-window liquid-glass">
+    <div class="modal-window vv-modal-card modal-wide liquid-glass" role="dialog" aria-modal="true" aria-labelledby="publishModalTitle">
 
-        <button class="modal-close" id="closePublish">
+        <button class="modal-close" id="closePublish" aria-label="Закрити">
             <span class="material-symbols-rounded">close</span>
         </button>
 
-
         <div class="modal-header">
-
             <div class="modal-icon">
-                <span class="material-symbols-rounded">
-                    upload_file
-                </span>
+                <span class="material-symbols-rounded">upload_file</span>
             </div>
-
             <div>
                 <span class="section-label">PUBLISH</span>
-                <h2>Опублікувати матеріал</h2>
+                <h2 id="publishModalTitle">Опублікувати матеріал</h2>
             </div>
-
         </div>
 
-
         <form id="publishForm">
-
             <label>
                 Назва
-
-                <input
-                    type="text"
-                    id="materialTitle"
-                    maxlength="200"
-                    placeholder="Наприклад: Основи електротехніки"
-                    required
-                >
-
+                <input type="text" id="materialTitle" maxlength="200" placeholder="Наприклад: Основи електротехніки" required>
             </label>
-
 
             <label>
                 Опис
-
-                <textarea
-                    id="materialDescription"
-                    maxlength="5000"
-                    placeholder="Коротко опиши матеріал..."
-                    required
-                ></textarea>
-
-                <span class="counter">
-                    <span id="descriptionCount">0</span>/5000
-                </span>
-
+                <textarea id="materialDescription" maxlength="5000" placeholder="Коротко опиши матеріал..." required></textarea>
+                <span class="counter"><span id="descriptionCount">0</span>/5000</span>
             </label>
-
 
             <label>
                 Категорія
-
                 <select id="materialCategory" required>
-
-                    <option value="">
-                        Обери категорію
-                    </option>
-
-                    <option value="Підручники">
-                        Підручники
-                    </option>
-
-                    <option value="Конспекти">
-                        Конспекти
-                    </option>
-
-                    <option value="Лабораторні">
-                        Лабораторні
-                    </option>
-
-                    <option value="Методички">
-                        Методички
-                    </option>
-
-                    <option value="Документи">
-                        Документи
-                    </option>
-
-                    <option value="Інше">
-                        Інше
-                    </option>
-
+                    <option value="">Обери категорію</option>
+                    <option value="Підручники">Підручники</option>
+                    <option value="Конспекти">Конспекти</option>
+                    <option value="Лабораторні">Лабораторні</option>
+                    <option value="Методички">Методички</option>
+                    <option value="Документи">Документи</option>
+                    <option value="Інше">Інше</option>
                 </select>
-
             </label>
 
-
             <div class="upload-fields">
-
                 <label class="file-upload">
-
-                    <input
-                        type="file"
-                        id="coverFile"
-                        accept="image/jpeg,image/png,image/webp"
-                    >
-
-                    <span class="material-symbols-rounded">
-                        image
-                    </span>
-
+                    <input type="file" id="coverFile" accept="image/jpeg,image/png,image/webp">
+                    <span class="material-symbols-rounded">image</span>
                     <strong>Обкладинка</strong>
-
-                    <small>
-                        JPG, PNG або WEBP · до 5 МБ
-                    </small>
-
+                    <small>JPG, PNG або WEBP · до 5 МБ</small>
                 </label>
-
 
                 <label class="file-upload">
-
-                    <input
-                        type="file"
-                        id="materialFile"
-                        accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx"
-                        required
-                    >
-
-                    <span class="material-symbols-rounded">
-                        description
-                    </span>
-
+                    <input type="file" id="materialFile" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx" required>
+                    <span class="material-symbols-rounded">description</span>
                     <strong>Файл матеріалу</strong>
-
-                    <small>
-                        PDF, DOC, PPT, XLS · до 50 МБ
-                    </small>
-
+                    <small>PDF, DOC, PPT, XLS · до 50 МБ</small>
                 </label>
-
             </div>
-
 
             <div id="selectedFile" class="selected-file"></div>
 
-
             <div class="modal-actions">
-
-                <button
-                    type="button"
-                    class="secondary-button"
-                    id="cancelPublish"
-                >
-                    Скасувати
-                </button>
-
-                <button
-                    type="submit"
-                    class="primary-button"
-                >
-                    <span class="material-symbols-rounded">
-                        publish
-                    </span>
+                <button type="button" class="secondary-button" id="cancelPublish">Скасувати</button>
+                <button type="submit" class="primary-button">
+                    <span class="material-symbols-rounded">publish</span>
                     Опублікувати
                 </button>
-
             </div>
-
         </form>
 
     </div>
+</div>
 
+<!-- ABOUT MODAL -->
+<div class="modal vv-modal-backdrop" id="aboutModal">
+  <div class="modal-overlay" data-close-modal="aboutModal"></div>
+  <div class="modal-window vv-modal-card liquid-glass" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+    <button class="modal-close" data-close-modal="aboutModal" aria-label="Закрити">
+      <span class="material-symbols-rounded">close</span>
+    </button>
+    <div class="modal-header">
+      <div class="modal-icon"><span class="material-symbols-rounded">auto_stories</span></div>
+      <div>
+        <span class="section-label">ABOUT</span>
+        <h2 id="aboutModalTitle">Про UkraineApps Library</h2>
+      </div>
+    </div>
+    <div class="info-modal-body">
+      <p><strong>UkraineApps Library</strong> — простір для навчальних матеріалів та документів українською: підручники, конспекти, лабораторні, методички та інше.</p>
+      <p>Публікувати матеріали можуть авторизовані користувачі. Видаляти — автор або адміністратор.</p>
+      <p style="color: var(--text-muted); font-size: 13px;">Версія 1.0.0 · Частина екосистеми UkraineApps</p>
+    </div>
+  </div>
+</div>
+
+<!-- RULES MODAL -->
+<div class="modal vv-modal-backdrop" id="rulesModal">
+  <div class="modal-overlay" data-close-modal="rulesModal"></div>
+  <div class="modal-window vv-modal-card liquid-glass" role="dialog" aria-modal="true" aria-labelledby="rulesModalTitle">
+    <button class="modal-close" data-close-modal="rulesModal" aria-label="Закрити">
+      <span class="material-symbols-rounded">close</span>
+    </button>
+    <div class="modal-header">
+      <div class="modal-icon"><span class="material-symbols-rounded">gavel</span></div>
+      <div>
+        <span class="section-label">RULES</span>
+        <h2 id="rulesModalTitle">Правила</h2>
+      </div>
+    </div>
+    <div class="info-modal-body">
+      <ul>
+        <li>Публікуйте лише матеріали, на які маєте право ділитися.</li>
+        <li>Не завантажуйте шкідливі файли, спам або оманливий контент.</li>
+        <li>Вказуйте зрозумілу назву, опис і правильну категорію.</li>
+        <li>Поважайте авторів та інших користувачів бібліотеки.</li>
+      </ul>
+      <p style="color: var(--text-muted); font-size: 13px;">Матеріали, що порушують правила, можуть бути видалені.</p>
+    </div>
+  </div>
+</div>
+
+<!-- HELP MODAL -->
+<div class="modal vv-modal-backdrop" id="helpModal">
+  <div class="modal-overlay" data-close-modal="helpModal"></div>
+  <div class="modal-window vv-modal-card liquid-glass" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <button class="modal-close" data-close-modal="helpModal" aria-label="Закрити">
+      <span class="material-symbols-rounded">close</span>
+    </button>
+    <div class="modal-header">
+      <div class="modal-icon"><span class="material-symbols-rounded">help</span></div>
+      <div>
+        <span class="section-label">HELP</span>
+        <h2 id="helpModalTitle">Допомога</h2>
+      </div>
+    </div>
+    <div class="info-modal-body">
+      <p><strong>Як опублікувати?</strong> Увійдіть в акаунт, натисніть «Опублікувати», заповніть поля та оберіть файл (PDF/DOC/PPT/XLS, до 50 МБ).</p>
+      <p><strong>Не вдається увійти?</strong> Перевірте email/пароль або скористайтеся відновленням пароля на екрані входу.</p>
+      <p><strong>Потрібна підтримка?</strong> Напишіть у спільноту UkraineApps або зверніться до адміністратора.</p>
+    </div>
+  </div>
 </div>
 
   <!-- Firebase 8.10.1 -->
