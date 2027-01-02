@@ -109,21 +109,62 @@
   }
 
   function bindSectionLinks() {
-    const sections = ['#library', '#categories', '#how-it-works', '#saved']
-      .map((selector) => $(selector))
-      .filter(Boolean);
-    const navLinks = $$('.mobile-nav a, .desktop-nav a, .nav a');
+    const ids = ['library', 'categories', 'how-it-works', 'saved'];
+    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
+    const navLinks = $$('.mobile-nav a[href^="#"], .desktop-nav a[href^="#"], .nav a[href^="#"]');
+    let manualUntil = 0;
 
-    if (sections.length && navLinks.length && 'IntersectionObserver' in global) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          navLinks.forEach((link) => link.classList.remove('active'));
-          $(`.mobile-nav a[href="#${entry.target.id}"], .desktop-nav a[href="#${entry.target.id}"], .nav a[href="#${entry.target.id}"]`)?.classList.add('active');
-        });
-      }, { root: null, rootMargin: '-30% 0px -60% 0px', threshold: 0 });
-      sections.forEach((section) => observer.observe(section));
+    // Підсвічування активного пункту в нижній та верхній навігації
+    function setActive(id) {
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+      });
     }
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        const id = (link.getAttribute('href') || '').replace('#', '');
+        if (!id) return;
+        manualUntil = Date.now() + 900; // не перебиваємо під час плавного скролу
+        setActive(id);
+      });
+    });
+
+    function syncActiveByScroll() {
+      if (Date.now() < manualUntil) return;
+      const authView = $('#auth-view');
+      if (authView && !authView.classList.contains('hidden')) return;
+
+      const line = global.innerHeight * 0.35;
+      let best = null;
+      let bestDist = Infinity;
+
+      sections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > global.innerHeight) return;
+        const dist = Math.abs((rect.top + rect.bottom) / 2 - line);
+        const score = rect.top <= line && rect.bottom >= line ? dist * 0.1 : dist;
+        if (score < bestDist) {
+          bestDist = score;
+          best = section;
+        }
+      });
+
+      if (best) setActive(best.id);
+    }
+
+    let ticking = false;
+    global.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      global.requestAnimationFrame(() => {
+        ticking = false;
+        syncActiveByScroll();
+      });
+    }, { passive: true });
+    global.addEventListener('resize', syncActiveByScroll, { passive: true });
+    global.addEventListener('hashchange', () => setActive((global.location.hash || '').replace('#', '')));
+    syncActiveByScroll();
   }
 
   function bindBrandAnimation() {
@@ -148,6 +189,9 @@
           document.getElementById('auth-view')?.classList.add('hidden');
           global.scrollTo({ top: 0, behavior: 'smooth' });
         }
+        $$('.mobile-nav a, .desktop-nav a, .nav a').forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('href') === '#library');
+        });
       });
     });
 

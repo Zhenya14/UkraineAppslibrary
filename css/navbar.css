@@ -668,9 +668,10 @@
   .mobile-nav a.active,
   .mobile-nav button.active {
     background-color: var(--accent-soft);
-    border-color: var(--accent-border);
+    border: 1px solid var(--accent-border);
     box-shadow: var(--glass-highlight);
     color: #ffffff;
+    font-weight: 600;
   }
 
   .mobile-nav small,
