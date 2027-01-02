@@ -35,7 +35,7 @@
 <body>
   <div class="ambient-backdrop" aria-hidden="true"><div class="ambient-orb"></div></div>
 
-<header class="header liquid-glass">
+<header class="header top-navbar liquid-glass">
 
     <a href="#library" class="logo nav-brand" id="brand-home-btn" aria-label="UkraineApps Library">
         <div class="logo-icon nav-brand-logo">
@@ -48,43 +48,59 @@
         </div>
     </a>
 
-
-    <nav class="nav">
-        <a href="#library" class="active">
+    <nav class="nav desktop-nav">
+        <a href="#library" class="active desktop-nav-btn">
             <span class="material-symbols-rounded">library_books</span>
             Бібліотека
         </a>
 
-        <a href="#categories">
+        <a href="#categories" class="desktop-nav-btn">
             <span class="material-symbols-rounded">category</span>
             Категорії
         </a>
 
-        <a href="#saved" style="display: none;">
+        <a href="#how-it-works" class="desktop-nav-btn">
+            <span class="material-symbols-rounded">help_outline</span>
+            Як це працює
+        </a>
+
+        <a href="#saved" style="display: none;" class="desktop-nav-btn">
             <span class="material-symbols-rounded">bookmark</span>
             Збережене
         </a>
     </nav>
 
+    <div class="search-container" id="search-container">
+        <button type="button" class="search-toggle" id="searchToggle" aria-label="Пошук">
+            <span class="material-symbols-rounded">search</span>
+        </button>
+        <input type="search" id="headerSearchInput" class="search-input" placeholder="Пошук матеріалів..." autocomplete="off">
+        <button type="button" class="search-close-btn" id="searchCloseBtn" aria-label="Закрити пошук">
+            <span class="material-symbols-rounded">close</span>
+        </button>
+    </div>
 
-    <div class="header-actions">
+    <div class="header-actions nav-actions">
 
-        <button class="icon-button" id="searchButton" aria-label="Пошук" style="display: none;">
+        <button class="icon-button btn btn-icon desktop-only-action hidden" id="searchButton" aria-label="Пошук" style="display: none;">
             <span class="material-symbols-rounded">search</span>
         </button>
 
-        <button class="profile-button" id="profileButton" style="display: none;">
+        <button class="profile-button btn btn-icon" id="profileButton" aria-label="Профіль" style="display: none;">
             <span class="material-symbols-rounded">person</span>
         </button>
-<button class="login-button" type="button" id="loginButton">
-  <i class="material-symbols-rounded">account_circle</i>
+
+        <button class="login-button btn btn-primary nav-auth-pill" type="button" id="loginButton">
+            <i class="material-symbols-rounded">login</i>
             <span>Увійти</span>
-</button>
-<button class="logout-button" id="logoutButton">
-  <i class="material-symbols-rounded">logout</i>
+        </button>
+
+        <button class="logout-button btn" type="button" id="logoutButton">
+            <i class="material-symbols-rounded">logout</i>
             <span>Вийти</span>
-</button>
-        <button class="publish-button" id="openPublish">
+        </button>
+
+        <button class="publish-button btn btn-primary desktop-only-action" type="button" id="openPublish">
             <span class="material-symbols-rounded">add</span>
             Опублікувати
         </button>
@@ -534,36 +550,47 @@
 </footer>
 
 
-<!-- MOBILE NAV -->
+<!-- MOBILE NAV (VideoVortex smart-menu + plus-button) -->
 
-<nav class="mobile-nav">
-
-    <a href="#library" class="active">
+<nav class="mobile-nav smart-menu" id="smart-menu">
+    <a href="#library" class="active menu-btn">
         <span class="material-symbols-rounded">library_books</span>
-        <small>Бібліотека</small>
+        <small class="menu-label">Бібліотека</small>
     </a>
 
-<button id="mobilePublish">
-        <span class="material-symbols-rounded">add</span>
-    </button>
-
-    <a href="#categories">
+    <a href="#categories" class="menu-btn">
         <span class="material-symbols-rounded">category</span>
-        <small>Категорії</small>
+        <small class="menu-label">Категорії</small>
     </a>
 
-
-    <a href="#saved" style="display: none;">
-        <span class="material-symbols-rounded">bookmark</span>
-        <small>Збережене</small>
+    <a href="#how-it-works" class="menu-btn">
+        <span class="material-symbols-rounded">help_outline</span>
+        <small class="menu-label">Допомога</small>
     </a>
 
-    <button id="mobileProfile" style="display: none;">
-        <span class="material-symbols-rounded">person</span>
-        <small>Профіль</small>
+    <button type="button" id="mobileLogin" class="menu-btn">
+        <span class="material-symbols-rounded">login</span>
+        <small class="menu-label">Увійти</small>
     </button>
 
+    <a href="#saved" style="display: none;" class="menu-btn">
+        <span class="material-symbols-rounded">bookmark</span>
+        <small class="menu-label">Збережене</small>
+    </a>
+
+    <button id="mobileProfile" class="menu-btn" style="display: none;">
+        <span class="material-symbols-rounded">person</span>
+        <small class="menu-label">Профіль</small>
+    </button>
 </nav>
+
+<button type="button" id="mobilePublish" class="plus-button btn btn-icon" aria-label="Опублікувати">
+    <span class="material-symbols-rounded">add</span>
+</button>
+
+<button type="button" id="go-top-btn" class="go-top-btn btn btn-icon" aria-label="Вгору">
+    <span class="material-symbols-rounded">arrow_upward</span>
+</button>
 
 
 <!-- PUBLISH MODAL -->

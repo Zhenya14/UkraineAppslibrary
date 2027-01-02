@@ -3,7 +3,8 @@
 
   const { $, $$ } = global.UAL.dom;
   const { state, store } = global.UAL;
-  const { createBookCard, createActionMenu } = global.UAL.bookCard;
+  const { createBookCard, createDeleteButton } = global.UAL.bookCard;
+  const { canManageBook } = global.UAL.utils;
 
   function applyFilter(grid, category, query) {
     const q = (query || '').trim().toLowerCase();
@@ -84,14 +85,17 @@
             const book = child.val();
             const card = grid.querySelector(`[data-book-id="${child.key}"]`);
             if (!card || !book) return;
-            card.querySelector('.action-menu')?.remove();
-            const menu = createActionMenu(book, child.key, {
-              db,
-              storage: global.UAL.storage,
-              currentUserUid: state.currentUser
-            });
-            const moreBtn = card.querySelector('.more-btn');
-            if (moreBtn) card.insertBefore(menu, moreBtn.nextSibling);
+            card.querySelector('.delete-book-btn')?.remove();
+            if (canManageBook(book.uid, state.currentUser)) {
+              const top = card.querySelector('.library-book-top');
+              if (top) {
+                top.appendChild(createDeleteButton(book, child.key, {
+                  db,
+                  storage: global.UAL.storage,
+                  currentUserUid: state.currentUser
+                }));
+              }
+            }
           });
         }).catch((error) => console.error('Не вдалося оновити права:', error));
       }

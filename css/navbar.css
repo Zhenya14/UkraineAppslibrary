@@ -1,6 +1,6 @@
 /* ==========================================
-   UkraineApps Library — Layout & Surfaces
-   Повністю на токенах VideoVortex (variables.css)
+   UkraineApps Library — Навігація (VideoVortex parity)
+   Токени: css/variables.css
    ========================================== */
 
 .glass-svg {
@@ -9,7 +9,6 @@
   height: 0;
 }
 
-/* Сумісність іконок з VideoVortex */
 .material-symbols-rounded {
   font-family: 'Material Symbols Outlined';
   font-weight: normal;
@@ -36,11 +35,24 @@
   padding-top: 20px;
 }
 
+/* Фіксований розмір іконок: стабільна ширина панелі навіть без завантаженого шрифту */
+.nav a .material-symbols-rounded,
+.desktop-nav-btn .material-symbols-rounded,
+.mobile-nav .material-symbols-rounded,
+.header-actions .material-symbols-rounded,
+.search-container .material-symbols-rounded {
+  width: 20px;
+  height: 20px;
+  overflow: hidden;
+  font-size: 20px;
+}
+
 /* ==========================================
-   ПЛАВАЮЧА СКЛЯНА ШАПКА (анімації як у VideoVortex nav.top-navbar)
+   ВЕРХНЯ ПЛАВАЮЧА ПАНЕЛЬ (nav.top-navbar)
    ========================================== */
 
-.header {
+.header,
+.top-navbar {
   position: sticky;
   top: 8px;
   z-index: 900;
@@ -49,11 +61,11 @@
   max-width: var(--max-width);
   margin: 6px auto 0;
   padding: 4px 10px;
+  gap: 8px;
+  corner-shape: squircle;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  corner-shape: squircle;
   border-radius: var(--nav-radius);
   background-color: var(--glass-bg-strong);
   border: 1px solid var(--glass-border);
@@ -64,14 +76,7 @@
 }
 
 .header.is-ready {
-  transition:
-    top 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    max-width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    padding 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    border-radius 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.22s ease,
-    background-color 0.22s ease;
+  transition: top 0.22s cubic-bezier(0.22, 1, 0.36, 1), width 0.22s cubic-bezier(0.22, 1, 0.36, 1), max-width 0.22s cubic-bezier(0.22, 1, 0.36, 1), padding 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background-color 0.22s ease;
 }
 
 .header.is-pinned {
@@ -79,24 +84,30 @@
   width: 100%;
   max-width: 100%;
   border-radius: 0 0 20px 20px;
-  border-color: transparent transparent var(--border-subtle) transparent;
-  padding-left: 20px;
-  padding-right: 20px;
+  border-color: transparent transparent rgba(255, 255, 255, 0.09) transparent;
+  padding-left: var(--vv-pinned-pad-l, 20px);
+  padding-right: var(--vv-pinned-pad-r, 20px);
 }
 
-.logo {
+/* --- Бренд --- */
+.logo,
+.nav-brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 700;
   color: var(--text-primary);
-  text-decoration: none;
-  min-width: max-content;
-  flex-shrink: 0;
   letter-spacing: -0.02em;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none;
   transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
 }
 
-.logo-icon {
+.logo-icon,
+.nav-brand-logo {
   width: var(--nav-logo-size);
   height: var(--nav-logo-size);
   min-width: var(--nav-logo-size);
@@ -106,6 +117,7 @@
   border-radius: 50%;
   color: #ffffff;
   background: linear-gradient(145deg, var(--accent-primary), var(--accent-hover));
+  border: 1px solid var(--glass-border);
   box-shadow: 0 8px 30px rgba(59, 130, 246, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
@@ -114,7 +126,8 @@
   font-size: 21px;
 }
 
-.logo-text {
+.logo-text,
+.nav-brand-text {
   display: flex;
   flex-direction: column;
   line-height: 1.08;
@@ -151,46 +164,180 @@
   100% { opacity: 1; transform: translateY(1px) scale(1); }
 }
 
-.nav {
-  display: flex;
+/* --- Десктопна навігація --- */
+.nav,
+.desktop-nav {
+  display: none;
   align-items: center;
-  gap: 3px;
-  flex: 1;
-  padding: 2px;
-  border-radius: var(--radius-full);
-  background-color: var(--glass-bg-soft);
-  border: 1px solid var(--border-subtle);
+  gap: 4px;
+  flex-shrink: 0;
 }
 
-.nav a {
+.nav a,
+.desktop-nav-btn {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--text-secondary);
+  padding: 5px 10px;
+  height: var(--nav-control-size);
+  border-radius: var(--radius-full);
+  font-size: 12.5px;
+  font-weight: 500;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 14px;
-  color: var(--text-secondary);
+  gap: 5px;
+  white-space: nowrap;
   text-decoration: none;
-  border-radius: var(--radius-full);
-  font-size: 14px;
-  font-weight: 500;
-  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
-.nav a:hover {
-  color: var(--text-primary);
+.nav a .material-symbols-rounded,
+.desktop-nav-btn .material-symbols-rounded,
+.desktop-nav-btn .material-symbols {
+  font-size: 18px;
+}
+
+.nav a:hover,
+.desktop-nav-btn:hover {
   background-color: var(--glass-bg-hover);
+  color: var(--text-primary);
 }
 
-.nav a:active {
-  transform: scale(0.97);
-}
-
-.nav a.active {
-  color: #ffffff;
+.nav a.active,
+.desktop-nav-btn.active {
   background-color: var(--accent-soft);
-  border: 1px solid var(--accent-border);
+  border-color: var(--accent-border);
+  box-shadow: var(--glass-highlight);
+  color: #ffffff;
 }
 
-.header-actions {
+/* --- Пошук у шапці (VideoVortex search-container) --- */
+.search-container {
+  position: absolute;
+  top: 50%;
+  left: 56px;
+  right: 56px;
+  display: flex;
+  align-items: center;
+  height: clamp(32px, calc(var(--nav-height) - 10px), 46px);
+  min-width: 0;
+  max-width: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-50%) scaleX(0.32) scaleY(0.9);
+  transform-origin: calc(100% - 64px) center;
+  transition: opacity 0.18s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.22s;
+}
+
+.header.is-pinned .search-container {
+  left: var(--vv-pinned-pad-l, 12px);
+  right: var(--vv-pinned-pad-r, 12px);
+}
+
+.header.is-search-active .logo {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-14px) scale(0.94);
+  transition: opacity 0.16s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.18s;
+}
+
+.header.is-search-active .header-actions {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(14px) scale(0.94);
+  transition: opacity 0.16s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.18s;
+}
+
+.header.is-search-active .search-container {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(-50%) scaleX(1) scaleY(1);
+  transition: opacity 0.2s ease 0.04s, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+}
+
+.search-input {
+  width: 100%;
+  height: clamp(30px, calc(var(--nav-height) - 14px), 44px);
+  padding: 0 38px 0 40px;
+  border-radius: var(--radius-full);
+  background-color: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  font-size: 13.5px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.header.is-search-active .search-input,
+.search-input:focus {
+  background-color: var(--glass-bg-strong);
+  border-color: var(--accent-border);
+}
+
+.search-toggle {
+  position: absolute;
+  left: 5px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  color: var(--text-secondary);
+  border-radius: var(--radius-full);
+  z-index: 1;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.search-toggle:hover,
+.search-toggle:active {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--text-primary);
+  transform: none;
+}
+
+.header.is-search-active .search-toggle {
+  color: var(--accent-text, #93c5fd);
+}
+
+.search-close-btn {
+  position: absolute;
+  right: 5px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  color: var(--text-secondary);
+  border-radius: var(--radius-full);
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, color 0.18s ease;
+}
+
+.search-close-btn:hover {
+  background-color: var(--glass-bg-strong);
+  border-color: transparent;
+  color: var(--text-primary);
+}
+
+/* --- Дії у шапці --- */
+.header-actions,
+.nav-actions {
   display: flex;
   align-items: center;
   gap: 5px;
@@ -202,8 +349,7 @@
 .header-actions > button {
   height: var(--nav-control-size);
   min-width: var(--nav-control-size);
-  padding: 0 14px;
-  border-radius: var(--radius-full);
+  padding: 0 12px;
 }
 
 .icon-button,
@@ -217,80 +363,244 @@
   justify-content: center;
   background-color: var(--glass-bg-strong);
   border: 1px solid var(--glass-border);
-  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
 
-#loginButton, #logoutButton {
-  display: none;
-  align-items: center;
-  justify-content: center;
-}
-
+/* Кнопки у стилі VideoVortex (.btn / .btn-primary / .btn-icon) */
+.btn,
+.primary-button,
+.secondary-button,
 .login-button,
-.logout-button {
-  height: var(--nav-control-size);
-  padding: 0 12px;
-  color: var(--text-primary);
-  background-color: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  border-radius: var(--radius-full);
-  font-size: 13px;
-}
-
-.login-button:hover,
-.logout-button:hover {
-  background-color: var(--accent-primary);
-  border-color: var(--accent-primary);
-}
-
-.publish-button,
-.primary-button {
+.logout-button,
+.publish-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 18px;
-  color: #ffffff;
-  background-color: var(--accent-soft);
-  border: 1px solid var(--accent-border);
+  padding: 9px 16px;
   border-radius: var(--radius-full);
-  font-weight: 600;
+  border: 1px solid var(--glass-border);
+  background-color: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   box-shadow: var(--glass-highlight);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
   transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.publish-button:hover,
-.primary-button:hover {
+.btn:hover,
+.primary-button:hover,
+.secondary-button:hover,
+.login-button:hover,
+.logout-button:hover,
+.publish-button:hover {
+  background-color: var(--glass-bg-hover);
+  border-color: var(--glass-border-strong);
+  transform: none;
+}
+
+.btn:active,
+.primary-button:active,
+.secondary-button:active,
+.login-button:active,
+.logout-button:active,
+.publish-button:active {
+  transform: scale(0.96);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary,
+.primary-button,
+.login-button,
+.publish-button {
+  background-color: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: #ffffff;
+}
+
+.btn-primary:hover,
+.primary-button:hover,
+.login-button:hover,
+.publish-button:hover {
   background-color: var(--accent-primary);
   border-color: var(--accent-primary);
-  transform: translateY(-1px);
 }
 
-.publish-button:active,
-.primary-button:active {
-  transform: translateY(0) scale(0.98);
+.btn-icon {
+  width: var(--nav-control-size);
+  height: var(--nav-control-size);
+  padding: 0;
+  border-radius: 50%;
 }
 
-/* ==========================================
-   MOBILE NAVIGATION DOCK (вигляд як smart-menu у VideoVortex)
-   ========================================== */
+.nav-auth-pill {
+  height: var(--nav-control-size);
+  padding: 0 10px;
+  font-size: 12.5px;
+}
 
-.mobile-nav {
+.desktop-only-action {
+  display: none !important;
+}
+
+#loginButton,
+#logoutButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+#loginButton {
+  display: flex;
+}
+
+#logoutButton {
   display: none;
 }
 
+/* ==========================================
+   НИЖНЯ НАВІГАЦІЯ (smart-menu + plus-button)
+   ========================================== */
+
+.mobile-nav,
+.smart-menu {
+  display: none;
+}
+
+.plus-button {
+  display: none;
+}
+
+.go-top-btn {
+  position: fixed;
+  right: 14px;
+  bottom: 88px;
+  z-index: 950;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  corner-shape: round;
+  background-color: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--glass-highlight), var(--shadow-md);
+  color: var(--text-primary);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(14px) scale(0.84);
+  transition: bottom 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, visibility 0s linear 0.24s;
+}
+
+.go-top-btn.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transition: bottom 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, visibility 0s linear 0s;
+}
+
+.go-top-btn:hover {
+  background-color: var(--glass-bg-hover);
+  border-color: var(--accent-border);
+}
 
 /* === RESPONSIVE NAV === */
-@media (max-width: 850px) {
-  .header {
-    padding: 4px 8px;
-    gap: 6px;
-  }
-  .nav { display: none; }
-  .header-actions .publish-button { display: none; }
 
-  /* Tablet: bottom dock with labels (VideoVortex smart-menu look) */
-  .mobile-nav {
+@media (min-width: 600px) {
+  .header,
+  .top-navbar {
+    top: 8px;
+    width: calc(100% - 20px);
+    height: var(--nav-height);
+    padding: 0 12px 0 14px;
+    gap: 10px;
+  }
+
+  .header.is-pinned {
+    top: 0;
+    width: 100%;
+    max-width: 100%;
+    padding-left: var(--vv-pinned-pad-l, 24px);
+    padding-right: var(--vv-pinned-pad-r, 22px);
+  }
+
+  .logo-text {
+    display: inline-flex;
+  }
+
+  .header.is-search-active .logo,
+  .header.is-search-active .header-actions {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition: none;
+  }
+
+  .search-container,
+  .header.is-pinned .search-container,
+  .header.is-search-active .search-container {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    height: auto;
+    flex: 1;
+    max-width: 360px;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transform-origin: center;
+    transition: max-width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .header.is-search-active .search-container {
+    max-width: 420px;
+  }
+
+  .search-input {
+    height: clamp(28px, calc(var(--nav-height) - 16px), 42px);
+    font-size: 13px;
+  }
+
+  .search-close-btn {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(0.75);
+  }
+
+  .search-container.has-query .search-close-btn {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: scale(1);
+  }
+
+  .nav-auth-pill {
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 959.98px) {
+  /* Tablet & mobile: нижня панель як smart-menu у VideoVortex */
+  .mobile-nav,
+  .smart-menu {
     position: fixed;
     bottom: max(12px, env(safe-area-inset-bottom));
     left: 50%;
@@ -311,15 +621,27 @@
     will-change: transform, opacity;
   }
 
+  .mobile-nav.is-scroll-hidden {
+    transform: translate3d(-50%, calc(100% + 28px), 0);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .mobile-nav.is-entering {
+    animation: vv-dock-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes vv-dock-enter {
+    from { opacity: 0; transform: translate3d(-50%, calc(100% + 28px), 0); }
+    to { opacity: 1; transform: translate3d(-50%, 0, 0); }
+  }
+
   .mobile-nav a,
   .mobile-nav button {
-    border: 1px solid transparent;
+    border-color: transparent;
     box-shadow: none;
-    background-color: transparent;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
     color: var(--text-secondary);
-    padding: 8px 14px;
+    padding: 8px 12px;
     border-radius: var(--radius-full);
     font-size: 13px;
     font-weight: 500;
@@ -331,7 +653,9 @@
     white-space: nowrap;
     flex-shrink: 0;
     text-decoration: none;
-    min-height: 40px;
+    background-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
   }
 
@@ -341,27 +665,47 @@
     color: var(--text-primary);
   }
 
-  .mobile-nav a.active {
+  .mobile-nav a.active,
+  .mobile-nav button.active {
     background-color: var(--accent-soft);
     border-color: var(--accent-border);
     box-shadow: var(--glass-highlight);
     color: #ffffff;
   }
 
+  .mobile-nav small,
+  .menu-label {
+    display: inline;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  /* Окрема кругла кнопка «+» як #plus-button у VideoVortex */
+  .plus-button,
   #mobilePublish {
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
-    min-height: 40px;
-    padding: 0;
+    position: fixed;
+    bottom: max(13px, env(safe-area-inset-bottom));
+    right: 1%;
+    transform: translate3d(-50%, 0, 0);
+    z-index: 1000;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 10px;
+    opacity: 1;
+    width: 43px;
+    height: 43px;
+    padding: 0;
     color: #ffffff;
-    background-color: var(--accent-soft);
-    border: 1px solid var(--accent-border);
+    background-color: var(--glass-bg-strong);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border-strong);
     border-radius: 50%;
-    box-shadow: var(--glass-highlight);
+    box-shadow: var(--glass-highlight), var(--shadow-md);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, background-color 0.18s ease, border-color 0.18s ease;
+    will-change: transform, opacity;
   }
 
   #mobilePublish:hover {
@@ -369,19 +713,59 @@
     border-color: var(--accent-primary);
   }
 
-  .mobile-nav small {
-    display: inline;
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 1;
+  #mobilePublish.is-scroll-hidden {
+    transform: translate3d(-50%, calc(100% + 28px), 0);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #mobilePublish.is-entering {
+    animation: vv-plus-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes vv-plus-enter {
+    from { opacity: 0; transform: translate3d(-50%, calc(100% + 28px), 0); }
+    to { opacity: 1; transform: translate3d(-50%, 0, 0); }
+  }
+}
+
+@media (min-width: 960px) {
+  .smart-menu,
+  .plus-button,
+  #mobilePublish {
+    display: none !important;
+  }
+
+  .desktop-nav,
+  .nav {
+    display: flex;
+  }
+
+  .desktop-only-action:not(.hidden) {
+    display: inline-flex !important;
+  }
+
+  .search-container,
+  .header.is-search-active .search-container {
+    max-width: 280px;
+  }
+
+  .header-actions {
+    margin-left: 0;
   }
 }
 
 @media (max-width: 600px) {
-  .header { padding: 4px 8px; }
-  .logo-text { display: none; }
+  .header,
+  .top-navbar {
+    padding: 4px 8px;
+    gap: 6px;
+  }
 
-  /* Mobile: compact dock without labels (VideoVortex look) */
+  .logo-text {
+    display: none;
+  }
+
   .mobile-nav {
     padding: 5px 6px;
     gap: 4px;
@@ -389,13 +773,16 @@
 
   .mobile-nav a,
   .mobile-nav button {
-    padding: 8px 12px;
-    min-width: 44px;
+    padding: 8px 10px;
+    min-width: 42px;
     min-height: 40px;
     gap: 0;
+    font-size: 13px;
   }
 
-  .mobile-nav small {
+  /* Мобільні: іконки без підписів; планшети (600–959px): з підписами */
+  .mobile-nav small,
+  .menu-label {
     display: none;
   }
 }
@@ -405,9 +792,14 @@
   .logo,
   .header-actions,
   .nav a,
+  .desktop-nav-btn,
   .mobile-nav a,
-  .mobile-nav button {
+  .mobile-nav button,
+  .mobile-nav,
+  #mobilePublish,
+  .go-top-btn {
     transition: none !important;
+    animation: none !important;
   }
 
   .logo.is-switching,

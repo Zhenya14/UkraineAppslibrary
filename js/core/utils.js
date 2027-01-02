@@ -25,10 +25,8 @@
     }
     const toast = document.createElement('div');
     toast.className = 'vv-toast';
-    if (type === 'error') {
-      toast.style.borderColor = 'rgba(239, 68, 68, 0.45)';
-    } else if (type === 'success') {
-      toast.style.borderColor = 'rgba(16, 185, 129, 0.45)';
+    if (type === 'error' || type === 'success') {
+      toast.classList.add(type);
     }
     toast.textContent = message;
     container.appendChild(toast);
