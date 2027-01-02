@@ -67,10 +67,10 @@
   align-items: center;
   justify-content: space-between;
   border-radius: var(--nav-radius);
-  background-color: var(--glass-bg-strong);
+  background-color: var(--bg-surface);
   border: 1px solid var(--glass-border);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   box-shadow: var(--glass-highlight), var(--shadow-sm);
   contain: layout style;
 }
@@ -265,9 +265,9 @@
   height: clamp(30px, calc(var(--nav-height) - 14px), 44px);
   padding: 0 38px 0 40px;
   border-radius: var(--radius-full);
-  background-color: var(--glass-bg-strong);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  background-color: rgba(0, 0, 0, 0.45);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   border: 1px solid var(--glass-border);
   color: var(--text-primary);
   font-size: 13.5px;
@@ -279,9 +279,10 @@
   appearance: none;
 }
 
+.header .search-input,
 .header.is-search-active .search-input,
 .search-input:focus {
-  background-color: var(--glass-bg-strong);
+  background-color: rgba(0, 0, 0, 0.45);
   border-color: var(--accent-border);
 }
 
@@ -361,11 +362,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--glass-bg-strong);
+  background-color: rgba(0, 0, 0, 0.45);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border);
 }
 
-/* Кнопки у стилі VideoVortex (.btn / .btn-primary / .btn-icon) */
+/* Кнопки у стилі VideoVortex (.btn / .btn-primary / .btn-icon) з liquid glass і напівчорним фоном */
 .btn,
 .primary-button,
 .secondary-button,
@@ -379,7 +382,7 @@
   padding: 9px 16px;
   border-radius: var(--radius-full);
   border: 1px solid var(--glass-border);
-  background-color: var(--glass-bg-strong);
+  background-color: rgba(0, 0, 0, 0.45);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   box-shadow: var(--glass-highlight);
@@ -400,7 +403,7 @@
 .login-button:hover,
 .logout-button:hover,
 .publish-button:hover {
-  background-color: var(--glass-bg-hover);
+  background-color: rgba(0, 0, 0, 0.62);
   border-color: var(--glass-border-strong);
   transform: none;
 }
@@ -424,7 +427,7 @@
 .primary-button,
 .login-button,
 .publish-button {
-  background-color: var(--accent-soft);
+  background-color: rgba(8, 12, 18, 0.55);
   border-color: var(--accent-border);
   color: #ffffff;
 }
@@ -433,7 +436,7 @@
 .primary-button:hover,
 .login-button:hover,
 .publish-button:hover {
-  background-color: var(--accent-primary);
+  background-color: rgba(8, 12, 18, 0.72);
   border-color: var(--accent-primary);
 }
 
@@ -492,7 +495,7 @@
   padding: 0;
   border-radius: 50%;
   corner-shape: round;
-  background-color: var(--glass-bg-strong);
+  background-color: rgba(0, 0, 0, 0.45);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border-strong);
@@ -514,7 +517,7 @@
 }
 
 .go-top-btn:hover {
-  background-color: var(--glass-bg-hover);
+  background-color: rgba(0, 0, 0, 0.62);
   border-color: var(--accent-border);
 }
 
@@ -699,7 +702,7 @@
     height: 43px;
     padding: 0;
     color: #ffffff;
-    background-color: var(--glass-bg-strong);
+    background-color: rgba(0, 0, 0, 0.45);
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border-strong);
@@ -710,7 +713,7 @@
   }
 
   #mobilePublish:hover {
-    background-color: var(--accent-primary);
+    background-color: rgba(0, 0, 0, 0.62);
     border-color: var(--accent-primary);
   }
 

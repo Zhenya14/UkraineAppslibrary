@@ -218,7 +218,7 @@
   align-items: center;
   gap: 7px;
   padding: 9px 15px;
-  background-color: var(--glass-bg-strong);
+  background-color: rgba(0, 0, 0, 0.45);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-full);
   backdrop-filter: var(--glass-blur);
@@ -325,8 +325,8 @@
   font-size: 12px;
   font-weight: 500;
   gap: 5px;
-  background-color: var(--danger-soft);
-  border: 1px solid rgba(239, 68, 68, 0.38);
+  background-color: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(239, 68, 68, 0.5);
   color: #fecaca;
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -338,7 +338,7 @@
 }
 
 .delete-book-btn:hover {
-  background-color: var(--danger-primary);
+  background-color: rgba(0, 0, 0, 0.62);
   border-color: var(--danger-primary);
   color: #ffffff;
 }

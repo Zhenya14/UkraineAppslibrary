@@ -8,7 +8,7 @@ button,
   padding: 9px 16px;
   border-radius: var(--radius-full);
   border: 1px solid var(--glass-border);
-  background-color: var(--glass-bg-strong);
+  background-color: rgba(0, 0, 0, 0.45);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   box-shadow: var(--glass-highlight);
@@ -48,7 +48,7 @@ button:disabled,
 
 .btn-primary,
 .tab-btn.active {
-  background-color: var(--accent-soft);
+  background-color: rgba(8, 12, 18, 0.55);
   border-color: var(--accent-border);
   color: #ffffff;
 }
@@ -60,8 +60,8 @@ button:disabled,
 }
 
 .btn-danger {
-  background-color: var(--danger-soft);
-  border-color: rgba(239, 68, 68, 0.38);
+  background-color: rgba(0, 0, 0, 0.45);
+  border-color: rgba(239, 68, 68, 0.5);
   color: #fecaca;
 }
 
