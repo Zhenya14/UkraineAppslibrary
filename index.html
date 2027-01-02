@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/navbar.css" />
   <link rel="stylesheet" href="css/layout.css" />
   <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/profile.css" />
   <link rel="stylesheet" href="css/seasonal.css" />
 <svg style="display: none">
     <filter id="displacementFilter">
@@ -64,6 +65,11 @@
             Як це працює
         </a>
 
+        <button type="button" id="navProfileBtn" class="desktop-nav-btn">
+            <span class="material-symbols-rounded">person</span>
+            Профіль
+        </button>
+
         <a href="#saved" style="display: none;" class="desktop-nav-btn">
             <span class="material-symbols-rounded">bookmark</span>
             Збережене
@@ -86,7 +92,7 @@
             <span class="material-symbols-rounded">search</span>
         </button>
 
-        <button class="profile-button btn btn-icon" id="profileButton" aria-label="Профіль" style="display: none;">
+        <button class="profile-button btn btn-icon" id="profileButton" type="button" aria-label="Профіль" style="display: none;">
             <span class="material-symbols-rounded">person</span>
         </button>
 
@@ -518,6 +524,139 @@
     </div>
   </section>
 
+  <!-- ===== VIEW: Профіль ===== -->
+  <section id="profile-view" class="ual-view hidden">
+    <div class="profile-page">
+      <div class="profile-heading">
+        <div>
+          <span class="section-label">Акаунт</span>
+          <h1>Мій профіль</h1>
+        </div>
+        <button type="button" id="profile-back-btn" class="btn">
+          <span class="material-symbols-rounded">arrow_back</span>
+          До бібліотеки
+        </button>
+      </div>
+
+      <!-- Гість -->
+      <div id="profile-guest" class="profile-guest liquid-glass hidden">
+        <div class="profile-guest-icon"><span class="material-symbols-rounded">person_off</span></div>
+        <h2>Ви ще не увійшли</h2>
+        <p>Увійдіть, щоб керувати профілем, переглядати свої публікації та налаштування акаунта.</p>
+        <div class="profile-guest-actions">
+          <button type="button" id="profile-guest-login" class="btn btn-primary">
+            <span class="material-symbols-rounded">login</span> Увійти
+          </button>
+          <button type="button" id="profile-guest-back" class="btn">
+            <span class="material-symbols-rounded">library_books</span> До бібліотеки
+          </button>
+        </div>
+      </div>
+
+      <!-- Авторизований профіль -->
+      <div id="profile-authenticated" class="hidden">
+        <div class="profile-summary liquid-glass">
+          <div class="profile-summary-left">
+            <div class="profile-avatar-lg" id="profile-avatar">
+              <span class="material-symbols-rounded">person</span>
+            </div>
+            <div class="profile-identity">
+              <div class="profile-name-row">
+                <h2 id="profile-display-name">Користувач</h2>
+                <span id="profile-admin-badge" class="oc-badge hidden">Адмін</span>
+                <span id="profile-verified-badge" class="oc-badge hidden">Підтверджено</span>
+              </div>
+              <div id="profile-handle" class="profile-handle"></div>
+              <div id="profile-email" class="profile-email"></div>
+              <div id="profile-created" class="profile-created"></div>
+            </div>
+          </div>
+          <div class="profile-summary-actions">
+            <button type="button" id="profile-logout-btn" class="btn btn-danger">
+              <span class="material-symbols-rounded">logout</span> Вийти
+            </button>
+          </div>
+        </div>
+
+        <div class="profile-stats">
+          <div class="profile-stat liquid-glass">
+            <strong id="profile-stat-books">0</strong>
+            <span>Опубліковано матеріалів</span>
+          </div>
+          <div class="profile-stat liquid-glass">
+            <strong id="profile-stat-categories">0</strong>
+            <span>Категорій</span>
+          </div>
+          <div class="profile-stat liquid-glass">
+            <strong id="profile-stat-status">Активний</strong>
+            <span>Статус акаунта</span>
+          </div>
+        </div>
+
+        <div class="profile-grid">
+          <section class="profile-section liquid-glass">
+            <div class="profile-section-head">
+              <h3><span class="material-symbols-rounded">library_books</span> Мої матеріали</h3>
+              <button type="button" id="profile-publish-btn" class="btn btn-primary">
+                <span class="material-symbols-rounded">add</span> Опублікувати
+              </button>
+            </div>
+            <div id="profile-books" class="profile-books"></div>
+          </section>
+
+          <section class="profile-section liquid-glass">
+            <div class="profile-section-head">
+              <h3><span class="material-symbols-rounded">manage_accounts</span> Налаштування профілю</h3>
+            </div>
+            <form id="profile-edit-form" class="profile-form">
+              <label class="profile-field">
+                <span>Ім'я</span>
+                <input type="text" id="profile-edit-name" required autocomplete="given-name">
+              </label>
+              <label class="profile-field">
+                <span>Нікнейм (@)</span>
+                <input type="text" id="profile-edit-supername" autocomplete="nickname">
+              </label>
+              <label class="profile-field">
+                <span>Про себе</span>
+                <textarea id="profile-edit-bio" rows="3" maxlength="300" placeholder="Коротко про себе..."></textarea>
+              </label>
+              <label class="profile-checkbox">
+                <input type="checkbox" id="profile-edit-private">
+                <span>Приватний профіль</span>
+              </label>
+              <button type="submit" id="profile-save-btn" class="btn btn-primary">
+                <span class="material-symbols-rounded">save</span> Зберегти зміни
+              </button>
+              <div id="profile-feedback" class="vv-inline-feedback hidden" role="status"></div>
+            </form>
+          </section>
+
+          <section class="profile-section liquid-glass">
+            <div class="profile-section-head">
+              <h3><span class="material-symbols-rounded">security</span> Акаунт і безпека</h3>
+            </div>
+            <div class="profile-security-row">
+              <div>
+                <strong>Електронна пошта</strong>
+                <small id="profile-security-email"></small>
+              </div>
+              <span id="profile-verification-state" class="oc-badge"></span>
+            </div>
+            <div class="profile-security-actions">
+              <button type="button" id="profile-send-verification" class="btn">
+                <span class="material-symbols-rounded">mark_email_read</span> Надіслати підтвердження
+              </button>
+              <button type="button" id="profile-reset-password" class="btn">
+                <span class="material-symbols-rounded">lock_reset</span> Скинути пароль
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -535,6 +674,7 @@
 
 
     <div class="footer-links">
+        <button type="button" class="footer-link-btn" data-open-profile>Профіль</button>
         <button type="button" class="footer-link-btn" data-open-modal="aboutModal">Про Library</button>
         <button type="button" class="footer-link-btn" data-open-modal="rulesModal">Правила</button>
         <button type="button" class="footer-link-btn" data-open-modal="helpModal">Допомога</button>
@@ -578,7 +718,7 @@
         <small class="menu-label">Збережене</small>
     </a>
 
-    <button id="mobileProfile" class="menu-btn" style="display: none;">
+    <button id="mobileProfile" class="menu-btn" type="button">
         <span class="material-symbols-rounded">person</span>
         <small class="menu-label">Профіль</small>
     </button>
@@ -763,6 +903,7 @@
   <script src="js/views/library-view.js"></script>
   <script src="js/views/publish-view.js"></script>
   <script src="js/views/auth-view.js"></script>
+  <script src="js/views/profile-view.js"></script>
 
   <!-- App & Features -->
   <script src="js/app.js"></script>

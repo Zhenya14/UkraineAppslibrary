@@ -4,7 +4,7 @@
   const { el } = global.UAL.dom;
   const { canManageBook, showToast } = global.UAL.utils;
 
-  function createDeleteButton(book, bookId, { db, storage }) {
+  function createDeleteButton(book, bookId, { db, storage, onDeleted }) {
     const deleteButton = el('button', {
       type: 'button',
       className: 'btn btn-danger delete-book-btn',
@@ -26,7 +26,8 @@
             console.error('Не вдалося видалити файл матеріалу:', storageError);
           }
         }
-        deleteButton.closest('.library-book')?.remove();
+        deleteButton.closest('.library-book, .profile-book-row')?.remove();
+        if (typeof onDeleted === 'function') onDeleted(bookId);
         showToast('Матеріал видалено', 'success');
       } catch (error) {
         console.error('Не вдалося видалити матеріал:', error);

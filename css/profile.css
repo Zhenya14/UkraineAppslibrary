@@ -1,0 +1,365 @@
+/* ==========================================
+   UkraineApps Library — Розділ «Профіль»
+   Стилі у стилі VideoVortex (Liquid Glass)
+   ========================================== */
+
+.profile-page {
+  width: min(1120px, 100%);
+  margin: 34px auto 40px;
+}
+
+.profile-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.profile-heading h1 {
+  margin: 6px 0 0;
+  font-size: clamp(26px, 3.4vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.profile-guest {
+  text-align: center;
+  padding: 46px 24px;
+}
+
+.profile-guest-icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #7dd3fc;
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+}
+
+.profile-guest-icon .material-symbols-rounded {
+  font-size: 34px;
+}
+
+.profile-guest h2 {
+  margin: 0 0 10px;
+  font-size: 22px;
+}
+
+.profile-guest p {
+  max-width: 470px;
+  margin: 0 auto 22px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.profile-guest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* --- Шапка профілю --- */
+.profile-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.profile-summary-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.profile-avatar-lg {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--bg-elevated);
+  border: 2px solid var(--glass-border-strong);
+  box-shadow: var(--glass-highlight);
+}
+
+.profile-avatar-lg .material-symbols-rounded {
+  font-size: 32px;
+}
+
+.profile-identity {
+  min-width: 0;
+}
+
+.profile-name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.profile-name-row h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.profile-handle {
+  margin-top: 3px;
+  color: #7dd3fc;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.profile-email,
+.profile-created {
+  margin-top: 3px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.profile-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* --- Статистика --- */
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.profile-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 16px 18px;
+}
+
+.profile-stat strong {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.profile-stat span {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* --- Секції --- */
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.profile-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+
+.profile-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.profile-section-head h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.profile-section-head h3 .material-symbols-rounded {
+  color: #7dd3fc;
+  font-size: 20px;
+}
+
+/* --- Мої матеріали --- */
+.profile-books {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.profile-book-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--border-subtle);
+}
+
+.profile-book-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.profile-book-info strong {
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-book-info small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.profile-books .delete-book-btn {
+  position: static;
+}
+
+.profile-empty {
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  line-height: 1.6;
+  padding: 14px 0;
+}
+
+/* --- Форма редагування --- */
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile-field > span {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.profile-field input,
+.profile-field textarea {
+  width: 100%;
+  padding: 10px 13px;
+  color: var(--text-primary);
+  background-color: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.profile-field input:focus,
+.profile-field textarea:focus {
+  outline: none;
+  border-color: var(--accent-border);
+}
+
+.profile-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.profile-checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent-primary);
+}
+
+/* --- Безпека --- */
+.profile-security-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--border-subtle);
+}
+
+.profile-security-row strong {
+  display: block;
+  font-size: 13.5px;
+}
+
+.profile-security-row small {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+.profile-security-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Активний пункт профілю в навігації */
+.desktop-nav-btn.active,
+.mobile-nav button.active {
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  box-shadow: var(--glass-highlight);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+@media (max-width: 780px) {
+  .profile-stats,
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-summary {
+    align-items: flex-start;
+  }
+
+  .profile-avatar-lg {
+    width: 56px;
+    height: 56px;
+  }
+}

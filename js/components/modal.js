@@ -26,7 +26,8 @@
       '#heroPublish',
       '#emptyPublish',
       '#promoPublish',
-      '#mobilePublish'
+      '#mobilePublish',
+      '#profile-publish-btn'
     ].map((selector) => $(selector)).filter(Boolean);
 
     const closeButton = $('#closePublish');

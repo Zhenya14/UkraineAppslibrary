@@ -4,12 +4,12 @@
   const UAL = global.UAL;
 
   function bootstrap() {
-    if (!UAL || !UAL.services) {
-      console.error('UkraineApps Library: Firebase не ініціалізовано.');
-      return;
+    if (!UAL) return;
+    if (!UAL.services) {
+      console.warn('UkraineApps Library: Firebase не ініціалізовано (обмежений режим).');
     }
 
-    const { auth, db, storage } = UAL.services;
+    const { auth, db, storage } = UAL.services || UAL;
 
     UAL.navbar.initNavbar();
 
@@ -28,8 +28,10 @@
     UAL.authViewInit({
       onSuccess: () => {
         UAL.libraryView?.refreshPermissions();
+        UAL.profileView?.refresh();
       }
     });
+    UAL.profileViewInit({ auth, db, storage });
 
     const logoutButton = document.getElementById('logoutButton');
     if (logoutButton && auth) {
@@ -42,6 +44,7 @@
         UAL.store.setUser(user ? user.uid : null);
         UAL.navbar.updateAuthUI(user);
         UAL.libraryView?.refreshPermissions();
+        UAL.profileView?.refresh();
       }
     });
 

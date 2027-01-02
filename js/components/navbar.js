@@ -214,12 +214,14 @@
     const logoutButton = $('#logoutButton');
     const loginButton = $('#loginButton');
     const mobileLogin = $('#mobileLogin');
+    const profileButton = $('#profileButton');
     const mobileProfile = $('#mobileProfile');
 
     if (logoutButton) logoutButton.style.setProperty('display', user ? 'flex' : 'none');
     if (loginButton) loginButton.style.setProperty('display', user ? 'none' : 'flex');
     if (mobileLogin) mobileLogin.style.setProperty('display', user ? 'none' : 'inline-flex');
-    if (mobileProfile) mobileProfile.style.setProperty('display', user ? 'inline-flex' : 'none');
+    if (profileButton) profileButton.style.setProperty('display', user ? 'inline-flex' : 'none');
+    if (mobileProfile) mobileProfile.style.setProperty('display', 'inline-flex');
   }
 
   global.UAL = global.UAL || {};

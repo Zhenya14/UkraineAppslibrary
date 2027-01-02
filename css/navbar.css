@@ -48,45 +48,34 @@
 }
 
 /* ==========================================
-   ВЕРХНЯ ПЛАВАЮЧА ПАНЕЛЬ (nav.top-navbar)
+   ВЕРХНЯ НАВІГАЦІЯ — лише розкладка, без стилів панелі.
+   Стилі liquid glass залишаються тільки на кнопках.
    ========================================== */
 
 .header,
 .top-navbar {
   position: sticky;
-  top: 8px;
+  top: 0;
   z-index: 900;
-  min-height: var(--nav-height);
-  width: calc(100% - 16px);
-  max-width: var(--max-width);
-  margin: 6px auto 0;
-  padding: 4px 10px;
-  gap: 8px;
-  corner-shape: squircle;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-radius: var(--nav-radius);
-  background-color: var(--bg-surface);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  box-shadow: var(--glass-highlight), var(--shadow-sm);
-  contain: layout style;
+  gap: 8px;
+  padding: 4px 8px;
 }
 
-.header.is-ready {
-  transition: top 0.22s cubic-bezier(0.22, 1, 0.36, 1), width 0.22s cubic-bezier(0.22, 1, 0.36, 1), max-width 0.22s cubic-bezier(0.22, 1, 0.36, 1), padding 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background-color 0.22s ease;
-}
-
+.header.is-ready,
 .header.is-pinned {
   top: 0;
-  width: 100%;
-  max-width: 100%;
-  border-radius: 0 0 20px 20px;
-  border-color: transparent transparent rgba(255, 255, 255, 0.09) transparent;
-  padding-left: var(--vv-pinned-pad-l, 20px);
-  padding-right: var(--vv-pinned-pad-r, 20px);
+  width: auto;
+  max-width: none;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  transition: none;
 }
 
 /* --- Бренд --- */
@@ -177,6 +166,8 @@
 .desktop-nav-btn {
   background-color: transparent;
   border-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   box-shadow: none;
   color: var(--text-secondary);
   padding: 5px 10px;
@@ -232,8 +223,8 @@
 }
 
 .header.is-pinned .search-container {
-  left: var(--vv-pinned-pad-l, 12px);
-  right: var(--vv-pinned-pad-r, 12px);
+  left: 8px;
+  right: 8px;
 }
 
 .header.is-search-active .logo {
@@ -526,19 +517,8 @@
 @media (min-width: 600px) {
   .header,
   .top-navbar {
-    top: 8px;
-    width: calc(100% - 20px);
-    height: var(--nav-height);
-    padding: 0 12px 0 14px;
     gap: 10px;
-  }
-
-  .header.is-pinned {
-    top: 0;
-    width: 100%;
-    max-width: 100%;
-    padding-left: var(--vv-pinned-pad-l, 24px);
-    padding-right: var(--vv-pinned-pad-r, 22px);
+    padding: 4px 12px;
   }
 
   .logo-text {
@@ -642,6 +622,8 @@
   .mobile-nav a,
   .mobile-nav button {
     border-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     box-shadow: none;
     color: var(--text-secondary);
     padding: 8px 12px;
