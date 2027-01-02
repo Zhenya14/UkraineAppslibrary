@@ -315,25 +315,13 @@
   overflow-wrap: anywhere;
 }
 
-/* Кнопка видалити — суцільна червона */
+/* Кнопка видалити — точний стиль VideoVortex .btn.btn-danger */
 .delete-book-btn {
   flex-shrink: 0;
   padding: 6px 10px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   gap: 5px;
-  background-color: var(--danger-primary);
-  border-color: var(--danger-primary);
-  color: #ffffff;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  box-shadow: none;
-}
-
-.delete-book-btn:hover {
-  background-color: var(--danger-hover);
-  border-color: var(--danger-hover);
-  color: #ffffff;
 }
 
 .delete-book-btn .material-symbols-rounded {
