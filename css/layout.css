@@ -70,16 +70,12 @@
   justify-content: center;
   text-align: center;
   padding: 30px;
-  corner-shape: squircle;
   border-radius: var(--radius-lg);
-  background:
-    radial-gradient(115% 190% at 10% -10%, rgba(125, 211, 252, 0.16), transparent 64%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02) 48%, rgba(59, 130, 246, 0.10)),
-    var(--glass-bg-strong);
-  border: 1px solid var(--glass-border-strong);
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), var(--shadow-md);
+  box-shadow: var(--glass-highlight), var(--shadow-sm);
 }
 
 .hero-icon {
@@ -138,7 +134,7 @@
   gap: 10px;
   padding: 6px 8px 6px 14px;
   border-radius: var(--radius-full);
-  background-color: var(--glass-bg-strong);
+  background-color: var(--glass-bg);
   border: 1px solid var(--glass-border);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -218,7 +214,7 @@
   align-items: center;
   gap: 7px;
   padding: 9px 15px;
-  background-color: rgba(0, 0, 0, 0.45);
+  background-color: var(--glass-bg-strong);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-full);
   backdrop-filter: var(--glass-blur);
@@ -233,8 +229,8 @@
 .library-grid {
   min-height: 310px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
 }
 
 .empty-library {
@@ -255,18 +251,19 @@
 .library-book {
   position: relative;
   min-width: 0;
-  padding: 20px;
+  padding: 16px;
   background-color: var(--glass-bg);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-highlight), var(--shadow-sm);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
-  transition: border-color 0.18s ease, transform 0.18s ease;
+  transition: border-color 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
 }
 
 .library-book:hover {
   border-color: var(--glass-border-strong);
+  background-color: var(--glass-bg-hover);
   transform: translateY(-2px);
 }
 
@@ -325,22 +322,10 @@
   font-size: 12px;
   font-weight: 500;
   gap: 5px;
-  background-color: rgba(0, 0, 0, 0.45);
-  border: 1px solid rgba(239, 68, 68, 0.5);
-  color: #fecaca;
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  box-shadow: var(--glass-highlight);
 }
 
 .delete-book-btn .material-symbols-rounded {
   font-size: 17px;
-}
-
-.delete-book-btn:hover {
-  background-color: rgba(0, 0, 0, 0.62);
-  border-color: var(--danger-primary);
-  color: #ffffff;
 }
 
 .library-book-actions {

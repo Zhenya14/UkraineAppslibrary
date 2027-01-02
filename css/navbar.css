@@ -431,6 +431,35 @@
   border-color: var(--accent-primary);
 }
 
+/* Верхні кнопки: liquid glass з напівчорним фоном (контейнер nav — прозорий) */
+.header-actions .btn,
+.header-actions .login-button,
+.header-actions .publish-button,
+.header-actions .profile-button,
+.header-actions .icon-button,
+#openPublish {
+  background-color: rgba(8, 12, 18, 0.55);
+  border-color: var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-highlight);
+}
+.header-actions .btn:hover,
+.header-actions .login-button:hover,
+.header-actions .publish-button:hover,
+.header-actions .profile-button:hover,
+.header-actions .icon-button:hover,
+#openPublish:hover {
+  background-color: rgba(0, 0, 0, 0.72);
+  border-color: var(--glass-border-strong);
+}
+.header-actions .btn-primary,
+.header-actions .publish-button,
+#openPublish.btn-primary {
+  background-color: rgba(8, 12, 18, 0.62);
+  border-color: var(--accent-border);
+}
+
 .btn-icon {
   width: var(--nav-control-size);
   height: var(--nav-control-size);
