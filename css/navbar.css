@@ -650,11 +650,12 @@
 
   .mobile-nav a,
   .mobile-nav button {
-    border-color: transparent;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    box-shadow: none;
-    color: var(--text-secondary);
+    background-color: rgba(0, 0, 0, 0.45);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-highlight);
+    color: var(--text-primary);
     padding: 8px 12px;
     border-radius: var(--radius-full);
     font-size: 13px;
@@ -667,16 +668,14 @@
     white-space: nowrap;
     flex-shrink: 0;
     text-decoration: none;
-    background-color: transparent;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
     transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
   }
 
   .mobile-nav a:hover,
   .mobile-nav button:hover {
-    background-color: var(--glass-bg-hover);
-    color: var(--text-primary);
+    background-color: rgba(0, 0, 0, 0.62);
+    border-color: var(--glass-border-strong);
+    color: #ffffff;
   }
 
   .mobile-nav a.active,
@@ -684,6 +683,8 @@
     background-color: var(--accent-soft);
     border: 1px solid var(--accent-border);
     box-shadow: var(--glass-highlight);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
     color: #ffffff;
     font-weight: 600;
   }
