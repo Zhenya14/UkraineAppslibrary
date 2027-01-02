@@ -37,7 +37,7 @@
 }
 
 /* ==========================================
-   ПЛАВАЮЧА СКЛЯНА ШАПКА (як nav.top-navbar)
+   ПЛАВАЮЧА СКЛЯНА ШАПКА (анімації як у VideoVortex nav.top-navbar)
    ========================================== */
 
 .header {
@@ -70,7 +70,8 @@
     max-width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
     padding 0.22s cubic-bezier(0.22, 1, 0.36, 1),
     border-radius 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.22s ease;
+    border-color 0.22s ease,
+    background-color 0.22s ease;
 }
 
 .header.is-pinned {
@@ -92,6 +93,7 @@
   min-width: max-content;
   flex-shrink: 0;
   letter-spacing: -0.02em;
+  transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
 }
 
 .logo-icon {
@@ -129,6 +131,26 @@
   font-weight: 600;
 }
 
+.logo.is-switching {
+  animation: vv-brand-swap .26s cubic-bezier(.22, 1, .36, 1);
+}
+
+@keyframes vv-brand-swap {
+  0% { opacity: .35; transform: scale(.96); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.logo.is-restoring .logo-icon,
+.logo.is-restoring .logo-text {
+  animation: vv-brand-restore .32s cubic-bezier(.22, 1, .36, 1);
+}
+
+@keyframes vv-brand-restore {
+  0% { opacity: 0; transform: translateY(0) scale(.82); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: translateY(1px) scale(1); }
+}
+
 .nav {
   display: flex;
   align-items: center;
@@ -150,12 +172,16 @@
   border-radius: var(--radius-full);
   font-size: 14px;
   font-weight: 500;
-  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
 
 .nav a:hover {
   color: var(--text-primary);
   background-color: var(--glass-bg-hover);
+}
+
+.nav a:active {
+  transform: scale(0.97);
 }
 
 .nav a.active {
@@ -170,6 +196,7 @@
   gap: 5px;
   margin-left: auto;
   flex-shrink: 0;
+  transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
 }
 
 .header-actions > button {
@@ -237,6 +264,11 @@
   background-color: var(--accent-primary);
   border-color: var(--accent-primary);
   transform: translateY(-1px);
+}
+
+.publish-button:active,
+.primary-button:active {
+  transform: translateY(0) scale(0.98);
 }
 
 /* ==========================================
@@ -326,4 +358,21 @@
     font-size: 9px;
   }
 
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header.is-ready,
+  .logo,
+  .header-actions,
+  .nav a,
+  .mobile-nav a,
+  .mobile-nav button {
+    transition: none !important;
+  }
+
+  .logo.is-switching,
+  .logo.is-restoring .logo-icon,
+  .logo.is-restoring .logo-text {
+    animation: none !important;
+  }
 }
